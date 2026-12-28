@@ -1,0 +1,26 @@
+{
+  "folders": [
+    {
+      "name": "setup_manager",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+      "${workspaceFolder}/src"
+    ],
+    "[powershell]": {
+      "files.eol": "\r\n"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "charliermarsh.ruff",
+      "task.vscode-task",
+      "bierner.markdown-mermaid"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "setup_manager"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["nicegui>=1.4.0"]
+dev = ["pytest>=8.0", "ruff>=0.4.0", "mypy>=1.10.0"]
+
+[project.scripts]
+setup-manager = "setup_manager.cli.app:main"
+
+[tool.project_bootstrap]
+layers = ["python", "forge-tool"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

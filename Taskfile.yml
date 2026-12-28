@@ -1,0 +1,47 @@
+version: '3'
+vars:
+  PYTHON: '{{if eq OS "windows"}}.venv/Scripts/python.exe{{else}}.venv/bin/python{{end}}'
+  SYS_PY: python
+  MSG: '{{default "" .MSG}}'
+  PUSH: '{{default "0" .PUSH}}'
+tasks:
+  setup:
+    cmds:
+      - '{{.SYS_PY}} -m venv .venv'
+      - '{{.PYTHON}} -m pip install -e ".[dev]"'
+  hooks:
+    cmds:
+      - |
+        powershell -NoProfile -Command '
+          $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+          $hook = "#!/bin/sh`nset -e`ntask check`ngit add docs/SESSION_DELTA.md docs/AI_CONTEXT_HANDOFF.md`n"
+          [System.IO.File]::WriteAllText((Join-Path (New-Item -ItemType Directory -Force -Path ".git/hooks") "pre-commit"), $hook, $utf8NoBom)
+        '
+  check:
+    cmds:
+      - '{{.PYTHON}} -m ruff check src scripts tests'
+      - '{{.PYTHON}} -m mypy src scripts tests'
+      - '{{.PYTHON}} -m pytest'
+      - '{{.PYTHON}} scripts/sync_docs_and_test.py --verify'
+      - |
+        powershell -NoProfile -Command '
+          $msg = "{{.MSG}}".Trim()
+          if ($msg) {
+            git add -A
+            git commit --no-verify -m $msg
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & "{{.PYTHON}}" scripts/sync_docs_and_test.py --handoff
+            git add docs/SESSION_DELTA.md docs/AI_CONTEXT_HANDOFF.md
+            git commit --amend --no-edit --no-verify
+            if ("{{.PUSH}}" -eq "1" -or "{{.PUSH}}".ToLower() -eq "true") {
+              git push
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          }
+        '
+  ship:
+    cmds:
+      - 'task check "MSG={{.MSG}}" PUSH=1'
+  context:
+    cmds:
+      - '{{.SYS_PY}} scripts/sync_docs_and_test.py --handoff --clipboard'
