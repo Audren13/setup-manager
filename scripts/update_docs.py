@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Updates documentation (`README.md` CLI usage block), `CHANGELOG.md`, and upcoming
-`RELEASE_NOTES.md` for `image_manager` from live CLI `--help` output and Git history.
+`RELEASE_NOTES.md` for `setup_manager` from live CLI `--help` output and Git history.
 """
 
 import argparse
