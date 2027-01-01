@@ -33,8 +33,6 @@ options:
 ```
 <!-- AUTO-GENERATED-CLI-HELP:END -->
 
-<!-- AUTO-GENERATED-PARAM-REF -->
-
 <!-- AUTO-GENERATED-PARAM-REF:START -->
 ## Supported CLI / Plugin Parameters & Complete Configuration Schema
 
