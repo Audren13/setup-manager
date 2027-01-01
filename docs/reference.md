@@ -40,6 +40,12 @@ options:
 
 | Config File | Key Path | Type | Default / Sample | Possible Values | Purpose |
 | :--- | :--- | :---: | :--- | :--- | :--- |
+| `setup_manager/configs/google_search_ai_mode.json` | `profile_name` | `str` | `"google_search_ai_mode"` | Any valid value | Configuration key `profile_name`. |
+| `setup_manager/configs/google_search_ai_mode.json` | `description` | `str` | `"Project-local AI chat inspection snapshot config (<=28 KB split parts in snapshots/)."` | Any valid value | Human-readable summary describing the purpose of this configuration or manifest. |
+| `setup_manager/configs/google_search_ai_mode.json` | `snapshots_dir` | `str` | `"snapshots"` | Any valid value | Configuration key `snapshots_dir`. |
+| `setup_manager/configs/google_search_ai_mode.json` | `clean_previous` | `bool` | `true` | `true`, `false` | Configuration key `clean_previous`. |
+| `setup_manager/configs/google_search_ai_mode.json` | `split_kb` | `int` | `28` | Any valid value | Configuration key `split_kb`. |
+| `setup_manager/configs/google_search_ai_mode.json` | `scrub_secrets` | `bool` | `true` | `true`, `false` | Configuration key `scrub_secrets`. |
 | `setup_manager/configs/setup-manager.json` | `tool_id` | `str` | `"setup_manager"` | Any valid value | Configuration key `tool_id`. |
 | `setup_manager/configs/setup-manager.json` | `version` | `str` | `"0.1.0"` | Any valid value | Configuration key `version`. |
 | `setup_manager/configs/setup-manager.json` | `defaults` | `dict` | `{}` | Any valid value | Configuration key `defaults`. |

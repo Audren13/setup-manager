@@ -1,0 +1,8 @@
+{
+  "profile_name": "google_search_ai_mode",
+  "description": "Project-local AI chat inspection snapshot config (<=28 KB split parts in snapshots/).",
+  "snapshots_dir": "snapshots",
+  "clean_previous": true,
+  "split_kb": 28,
+  "scrub_secrets": true
+}

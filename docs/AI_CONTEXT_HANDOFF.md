@@ -1,5 +1,5 @@
 setup_manager (Engineering Workspace & Spec Suite)
-**Generated:** 2027-01-01 03:15 UTC | **Git Branch:** `main`
+**Generated:** 2027-01-01 20:22 UTC | **Git Branch:** `main`
 
 # Mandatory AI Collaboration & Interaction Rules
 
@@ -44,7 +44,7 @@ When the user starts a new conversation by pasting `AI_CONTEXT_HANDOFF.md`, the 
 - Lock down `docs/01_REQUIREMENTS_PROMPT.md` through `docs/04_IMPLEMENTATION_TEST_PLAN.md`, then run `task check`.
 <!-- USER_SESSION_NOTES_END -->
 
-## Active Project Files (42 files)
+## Active Project Files (44 files)
 - `.gitattributes`
 - `.github/workflows/ci.yml`
 - `.gitignore`
@@ -52,6 +52,7 @@ When the user starts a new conversation by pasting `AI_CONTEXT_HANDOFF.md`, the 
 - `bootstrap-python.sh`
 - `build.py`
 - `CHANGELOG.md`
+- `configs/google_search_ai_mode.json`
 - `configs/setup-manager.json`
 - `docs/01_REQUIREMENTS_PROMPT.md`
 - `docs/02_SOLUTION_SPECIFICATIONS.md`
@@ -72,6 +73,7 @@ When the user starts a new conversation by pasting `AI_CONTEXT_HANDOFF.md`, the 
 - `scripts/update_docs.py`
 - `setup_manager.code-workspace`
 - `setup_manager.py`
+- `snapshots/setup_manager_001_part1.txt`
 - `src/setup_manager/__init__.py`
 - `src/setup_manager/__main__.py`
 - `src/setup_manager/_shared/__init__.py`
