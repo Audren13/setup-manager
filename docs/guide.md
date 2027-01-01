@@ -1,4 +1,4 @@
-# Setup Manager ? User Guide
+# Setup Manager - User Guide
 
 ## Quickstart
 

@@ -1,9 +1,9 @@
-# Setup Manager ? CLI & Configuration Reference
+# Setup Manager - CLI & Configuration Reference
 
 <!-- AUTO-GENERATED-CLI-HELP:START -->
 ```text
-usage: setup_manager.py [-h] [--tool-manifest] [--gui] [--plan]
-                        [--target-root TARGET_ROOT]
+usage: setup_manager.py [-h] [--tool-manifest] [--tool-execute] [--dry-run]
+                        [--gui] [--plan] [--target-root TARGET_ROOT]
                         [--bundle-root BUNDLE_ROOT] [--profile PROFILE]
                         [--existing-policy {skip,ask,force}]
                         [--skip-toolchain] [--skip-build] [--init-git]
@@ -14,6 +14,8 @@ Ecosystem Setup Manager (ForgeTool v1.0)
 options:
   -h, --help            show this help message and exit
   --tool-manifest       Print ForgeTool v1.0 JSON manifest and exit
+  --tool-execute        Run non-interactively in ForgeTool plugin mode
+  --dry-run             Run pre-flight plan without modifying disk
   --gui                 Launch graphical interface
   --plan                Run Requested vs. Installed pre-flight diff only
   --target-root TARGET_ROOT

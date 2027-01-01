@@ -14,7 +14,7 @@ from typing import Any
 
 TOOL_ID = "setup_manager"
 TOOL_NAME = "Ecosystem Setup Manager"
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.3.0"
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -293,6 +293,8 @@ def run_setup(
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=f"{TOOL_NAME} (ForgeTool v1.0)")
     ap.add_argument("--tool-manifest", action="store_true", help="Print ForgeTool v1.0 JSON manifest and exit")
+    ap.add_argument("--tool-execute", action="store_true", help="Run non-interactively in ForgeTool plugin mode")
+    ap.add_argument("--dry-run", action="store_true", help="Run pre-flight plan without modifying disk")
     ap.add_argument("--gui", action="store_true", help="Launch graphical interface")
     ap.add_argument("--plan", action="store_true", help="Run Requested vs. Installed pre-flight diff only")
     ap.add_argument("--target-root", default=str(REPO_ROOT.parent), help="Destination workspace root directory")
@@ -311,7 +313,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     target = Path(args.target_root).resolve()
-    if args.plan:
+    if args.unattended: args.unattended = True
+    if args.tool_execute: args.unattended = True
+    if args.plan or args.dry_run:
         print_preflight_table(inspect_installed_vs_requested(target))
         return 0
 

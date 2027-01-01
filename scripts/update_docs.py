@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 TOOL_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = TOOL_DIR.parents[1]
+REPO_ROOT = TOOL_DIR
 TOOL_NAME = "setup_manager"
 ENTRY_SCRIPT = TOOL_DIR / "setup_manager.py"
 
@@ -75,7 +75,7 @@ def update_readme(help_text: str) -> bool:
 def _recent_tool_commits() -> list[str]:
     latest_tag = _git("describe", "--tags", "--abbrev=0")
     rev_range = f"{latest_tag}..HEAD" if latest_tag else "HEAD"
-    rel_tool = TOOL_DIR.relative_to(REPO_ROOT).as_posix()
+    rel_tool = "."
     raw = _git("log", rev_range, "--no-merges", "--pretty=format:- %s (%h)", "--", rel_tool)
     commits = [ln.strip() for ln in raw.splitlines() if ln.strip() and not ln.startswith("- docs(")]
     staged = _git("diff", "--cached", "--name-only", "--", rel_tool)

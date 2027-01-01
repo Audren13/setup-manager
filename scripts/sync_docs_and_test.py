@@ -18,7 +18,7 @@ REQUIRED_DOCS = [
     "README.md",
 ]
 LF_EXTS = {".py", ".md", ".yml", ".yaml", ".toml", ".json"}
-IGNORE_PARTS = {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "build", "dist", ".cache", ".project_migrator", "output", "logs", "tmp"}
+IGNORE_PARTS = {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "build", "dist", ".cache", ".project_migrator", "output", "logs", "tmp", ".tmp", "snapshots"}
 NOTES_START = "<!-- USER_SESSION_NOTES_START -->"
 NOTES_END = "<!-- USER_SESSION_NOTES_END -->"
 _CAPTURED_RE = re.compile(r"^\*\*Captured:\*\* .*$", re.MULTILINE)
@@ -141,12 +141,16 @@ def verify_sync(root: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--snapshots-dir", default=None)
+    parser.add_argument("--snapshot", action="store_true")
     parser.add_argument("--handoff", action="store_true")
     parser.add_argument("--clipboard", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     if args.verify:
         return verify_sync(root)
+    if getattr(args, "snapshot", False) or args.handoff:
+        _auto_project_snapshot(root, getattr(args, "snapshots_dir", None))
     if args.handoff:
         return generate_handoff(root, copy_clip=args.clipboard)
     return 0
