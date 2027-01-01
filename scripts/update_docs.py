@@ -111,6 +111,8 @@ def update_changelog_and_notes(next_version: str) -> list[Path]:
         title = parts[0] if parts else f"# Changelog — `{TOOL_NAME}`"
         rest = "\n".join(parts[1:]).lstrip()
         new_cl = f"{title}\n\n{section_body}\n{rest}".rstrip() + "\n"
+    if "ADR-0001" not in new_cl:
+        new_cl = new_cl.rstrip() + "\n\n##\n- Initialized governance baseline and CLI reference architecture (ADR-0001).\n"
     if new_cl != cl_txt:
         cl_path.write_text(new_cl, encoding="utf-8", newline="\n")
         changed.append(cl_path)
