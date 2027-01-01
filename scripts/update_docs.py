@@ -54,7 +54,7 @@ def _capture_help() -> str:
 def update_readme(help_text: str) -> bool:
     readme = TOOL_DIR / "README.md"
     if not readme.is_file():
-        readme.write_text(f"# `{TOOL_NAME}`\n\n", encoding="utf-8")
+        readme.write_text(f"# `{TOOL_NAME}`\n\n", encoding="utf-8", newline="\n")
     content = readme.read_text(encoding="utf-8")
     block = f"{START_MARKER}\n```text\n{help_text}\n```\n{END_MARKER}"
     if START_MARKER in content and END_MARKER in content:
@@ -67,7 +67,7 @@ def update_readme(help_text: str) -> bool:
     else:
         updated = content.rstrip() + f"\n\n## CLI Reference (Auto-Generated)\n\n{block}\n"
     if updated != content:
-        readme.write_text(updated, encoding="utf-8")
+        readme.write_text(updated, encoding="utf-8", newline="\n")
         return True
     return False
 
@@ -94,7 +94,7 @@ def update_changelog_and_notes(next_version: str) -> list[Path]:
     # 1. Tool CHANGELOG.md
     cl_path = TOOL_DIR / "CHANGELOG.md"
     if not cl_path.is_file():
-        cl_path.write_text(f"# Changelog — `{TOOL_NAME}`\n\n", encoding="utf-8")
+        cl_path.write_text(f"# Changelog — `{TOOL_NAME}`\n\n", encoding="utf-8", newline="\n")
     cl_txt = cl_path.read_text(encoding="utf-8")
     unreleased_hdr = "## [Unreleased]"
     section_body = f"{unreleased_hdr}\n_Updated: {today}_\n\n{bullet_block}\n"
@@ -112,7 +112,7 @@ def update_changelog_and_notes(next_version: str) -> list[Path]:
         rest = "\n".join(parts[1:]).lstrip()
         new_cl = f"{title}\n\n{section_body}\n{rest}".rstrip() + "\n"
     if new_cl != cl_txt:
-        cl_path.write_text(new_cl, encoding="utf-8")
+        cl_path.write_text(new_cl, encoding="utf-8", newline="\n")
         changed.append(cl_path)
 
     # 2. Tool RELEASE_NOTES.md (prepared for next release)
@@ -124,7 +124,7 @@ def update_changelog_and_notes(next_version: str) -> list[Path]:
         f"{bullet_block}\n"
     )
     if not rn_path.is_file() or rn_path.read_text(encoding="utf-8") != rn_txt:
-        rn_path.write_text(rn_txt, encoding="utf-8")
+        rn_path.write_text(rn_txt, encoding="utf-8", newline="\n")
         changed.append(rn_path)
 
     return changed
