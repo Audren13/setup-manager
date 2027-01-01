@@ -1,5 +1,7 @@
-# Release Notes - setup_manager (v0.1.0)
+# Upcoming Release Notes — `setup_manager` (Next Release)
 
-## Highlights
-- Standardized StandaloneTool CLI/GUI contract (--tool-manifest, --tool-execute, --dry-run, --package-cache-dir, --offline-mode).
-- Integrated with devforge ecosystem plugin manifest and project_bootstrap governance checks.
+_Prepared automatically on 2027-01-01 for the next release._
+
+## Summary of Changes
+
+- No unreleased changes recorded yet.

@@ -216,7 +216,7 @@ def run_setup(
         print("=== [3/6] Provisioning Python virtual environments & dependencies ===")
         env = os.environ.copy()
         env["PIP_DEFAULT_TIMEOUT"] = "120"
-        for pkg_name in ("project_bootstrap", "project_migrator", "discussion_bootstrap", "sysforge", "chatbridge", "setup_manager", "bundle_manager"):
+        for pkg_name in ("project_bootstrap", "project_migrator", "discussion_bootstrap", "sysforge", "image_manager", "chatbridge", "setup_manager", "bundle_manager"):
             pkg_dir = dest / pkg_name
             if not (pkg_dir / "pyproject.toml").is_file():
                 continue
