@@ -52,7 +52,7 @@ def _capture_help() -> str:
 
 
 def update_readme(help_text: str) -> bool:
-    readme = TOOL_DIR / "README.md"
+    readme = TOOL_DIR / "docs" / "reference.md"
     if not readme.is_file():
         readme.write_text(f"# `{TOOL_NAME}`\n\n", encoding="utf-8", newline="\n")
     content = readme.read_text(encoding="utf-8")
