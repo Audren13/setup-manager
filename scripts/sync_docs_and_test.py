@@ -154,3 +154,10 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+def _auto_project_snapshot(root_dir: Path, snap_dir: str | None = None) -> None:
+    import subprocess as _sp, sys as _sys
+    out = Path(snap_dir) if (snap_dir and Path(snap_dir).is_absolute()) else (root_dir / (snap_dir or "snapshots"))
+    sp_script = root_dir.parent / "snapshot_manager" / "snapshot_manager.py"
+    if sp_script.is_file():
+        _sp.run([_sys.executable, str(sp_script), str(root_dir), "--snapshots-dir", str(out)], capture_output=True, text=True)
