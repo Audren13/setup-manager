@@ -1,9 +1,10 @@
 # Upcoming Release Notes — `setup_manager` (Next Release)
 
-_Prepared automatically on 2027-01-01 for the next release._
+_Prepared automatically on 2027-01-02 for the next release._
 
 ## Summary of Changes
 
+- refactor(setup_manager): add --tool-execute/--dry-run, align v0.3.0, fix standalone update_docs, and ignore snapshots/ (1d2f203)
 - feat(snapshots): add per-project & workspace configs/google_search_ai_mode.json (28 KB split) (4af27b3)
 - chore(harmonize): fourth-pass URL, header, and snapshot index cleanup (113fb5a)
 - chore(harmonize): third-pass doc, URL, and .tmp hygiene cleanup (8118050)

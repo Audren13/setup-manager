@@ -49,6 +49,6 @@ options:
 | `setup_manager/configs/google_search_ai_mode.json` | `split_kb` | `int` | `28` | Any valid value | Configuration key `split_kb`. |
 | `setup_manager/configs/google_search_ai_mode.json` | `scrub_secrets` | `bool` | `true` | `true`, `false` | Configuration key `scrub_secrets`. |
 | `setup_manager/configs/setup-manager.json` | `tool_id` | `str` | `"setup_manager"` | Any valid value | Configuration key `tool_id`. |
-| `setup_manager/configs/setup-manager.json` | `version` | `str` | `"0.1.0"` | Any valid value | Configuration key `version`. |
+| `setup_manager/configs/setup-manager.json` | `version` | `str` | `"0.3.0"` | Any valid value | Configuration key `version`. |
 | `setup_manager/configs/setup-manager.json` | `defaults` | `dict` | `{}` | Any valid value | Configuration key `defaults`. |
 <!-- AUTO-GENERATED-PARAM-REF:END -->
